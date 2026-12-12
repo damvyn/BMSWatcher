@@ -5,6 +5,25 @@ such as the Eco-Worthy 12V 100Ah. It shows charge, power draw and time remaining
 
 It only reads. The code contains a single Bluetooth command, the "report status" query, and cannot change battery settings.
 
+## Status
+
+Tested with one battery so far:
+
+| Battery | BMS name | Protocol |
+|---|---|---|
+| Eco-Worthy LiFePO4 12V 100Ah Bluetooth | `DP04S007L4S100A` | JBD |
+
+Other batteries with a JBD BMS may work. Charging, loss of Bluetooth range and sleep/wake have not been tested yet.
+
+This is an unofficial project, not affiliated with Eco-Worthy or JBD. Do not rely on it for safety: protecting the
+battery is the job of its BMS.
+
+## Other batteries
+
+To add a battery that uses a different BMS, follow [docs/adding-a-battery.md](docs/adding-a-battery.md). If you use
+Claude Code, open this folder and say *"Add support for my battery"* with its make and model; `CLAUDE.md` points it to
+the same guide.
+
 ## Use
 
 - **Left-click** the tray icon to show or hide the window. Drag the window to move it.
@@ -35,3 +54,11 @@ The published single .exe is unverified: Smart App Control blocks it because it 
 
 - `src/BMSWatcher.Core`: protocol, time estimate, alert, settings and polling. No Windows dependencies.
 - `src/BMSWatcher.App`: Bluetooth, tray icon and windows.
+
+## Credits
+
+[aiobmsble](https://github.com/patman15/aiobmsble) (Apache 2.0) was the reference for how the JBD protocol works.
+
+## Licence
+
+[MIT](LICENSE)
