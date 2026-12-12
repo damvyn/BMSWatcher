@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BMSWatcher.App/BMSWatcher.App.csproj" />
+    <Project Path="src/BMSWatcher.Core/BMSWatcher.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BMSWatcher.Core.Tests/BMSWatcher.Core.Tests.csproj" />
+  </Folder>
+</Solution>

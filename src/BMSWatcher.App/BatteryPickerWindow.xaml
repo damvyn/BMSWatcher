@@ -1,0 +1,20 @@
+<Window x:Class="BMSWatcher.App.BatteryPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Choose your battery" Width="400" Height="340" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" ThemeMode="System">
+    <DockPanel Margin="20">
+        <TextBlock x:Name="Status" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="Use" Content="Use this battery" IsDefault="True" IsEnabled="False" Click="OnUse" Margin="0,0,8,0" />
+            <Button Content="Cancel" IsCancel="True" />
+        </StackPanel>
+        <ListBox x:Name="Batteries" AutomationProperties.Name="Batteries found" SelectionChanged="OnSelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>
