@@ -13,7 +13,8 @@ Tested with one battery so far:
 |---|---|---|
 | Eco-Worthy LiFePO4 12V 100Ah Bluetooth | `DP04S007L4S100A` | JBD |
 
-Other batteries with a JBD BMS may work. Charging, loss of Bluetooth range and sleep/wake have not been tested yet.
+Other batteries with a JBD BMS may work. Charging has only been checked briefly. Loss of
+Bluetooth range and sleep/wake have not been tested yet.
 
 This is an unofficial project, not affiliated with Eco-Worthy or JBD. Do not rely on it for safety: protecting the
 battery is the job of its BMS.
@@ -23,6 +24,11 @@ battery is the job of its BMS.
 To add a battery that uses a different BMS, follow [docs/adding-a-battery.md](docs/adding-a-battery.md). If you use
 Claude Code, open this folder and say *"Add support for my battery"* with its make and model; `CLAUDE.md` points it to
 the same guide.
+
+## Install
+
+Download `BMSWatcher.exe` from the [latest release](https://github.com/damvyn/BMSWatcher/releases/latest). It is unsigned,
+so Windows may warn about it or block it; the release notes explain what to do.
 
 ## Use
 
@@ -49,8 +55,9 @@ Day to day, run the development build:
 `src/BMSWatcher.App/bin/Debug/net11.0-windows10.0.19041.0/BMSWatcher.exe`. "Start with Windows" points at whichever
 copy is running, so keep the project folder in place. Exit the app before rebuilding, because Windows locks running files.
 
-The published single .exe is unverified: Smart App Control blocks it because it is unsigned, so its startup fix
-(see the comment in `SingleExe.pubxml`) has never been run. Sign it, then test it, before relying on it.
+The published single .exe starts and reads the battery. It is unsigned, and Smart App Control judges each file
+separately, so it may block a new build even though it allowed an earlier one. Run the exact file you are going to
+release. If it blocks the test DLL, rely on the GitHub Actions run, which tests every push to `master`.
 
 - `src/BMSWatcher.Core`: protocol, time estimate, alert, settings and polling. No Windows dependencies.
 - `src/BMSWatcher.App`: Bluetooth, tray icon and windows.
