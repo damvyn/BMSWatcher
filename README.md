@@ -27,8 +27,9 @@ the same guide.
 
 ## Install
 
-Download `BMSWatcher.exe` from the [latest release](https://github.com/damvyn/BMSWatcher/releases/latest). It is unsigned,
-so Windows may warn about it or block it; the release notes explain what to do.
+Download `BMSWatcher.zip` from the [latest release](https://github.com/damvyn/BMSWatcher/releases/latest), extract it to a
+folder you will keep, and run `BMSWatcher.exe` from there. The .exe is unsigned, so Windows may still warn about it or
+block it; the release notes explain what to do.
 
 ## Use
 
@@ -48,7 +49,7 @@ Needs the .NET 11 SDK.
 ```
 dotnet test tests/BMSWatcher.Core.Tests
 dotnet run --project src/BMSWatcher.App
-dotnet publish src/BMSWatcher.App -p:PublishProfile=SingleExe    # writes publish/BMSWatcher.exe
+dotnet publish src/BMSWatcher.App -p:PublishProfile=SingleExe    # writes publish/BMSWatcher.exe and .zip
 ```
 
 Day to day, run the development build:
@@ -57,7 +58,8 @@ copy is running, so keep the project folder in place. Exit the app before rebuil
 
 The published single .exe starts and reads the battery. It is unsigned, and Smart App Control judges each file
 separately, so it may block a new build even though it allowed an earlier one. Run the exact file you are going to
-release. If it blocks the test DLL, rely on the GitHub Actions run, which tests every push to `master`.
+release, and attach only `BMSWatcher.zip` to the release. If it blocks the test DLL, rely on the GitHub Actions run,
+which tests every push to `master`.
 
 - `src/BMSWatcher.Core`: protocol, time estimate, alert, settings and polling. No Windows dependencies.
 - `src/BMSWatcher.App`: Bluetooth, tray icon and windows.
